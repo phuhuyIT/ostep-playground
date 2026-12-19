@@ -1,1 +1,15 @@
-Stage 0. Supplied indexes imported. No upstream revisions pinned yet.
+# Partial implementation
+
+Stage 0 remains open. The source indexes were imported before implementing an independent preview to validate the interaction design. The online table of contents, PDF checksums, repository revisions and project classifications remain outstanding. Resume with ch01 and the book index. Reconcile ch07 with a full reading and the pinned homework revision.
+
+## Working preview
+
+- Six experiments covering scheduling, relocation, paging, replacement, interleavings and hard links. These are optional playground activities.
+- Chapter 7 Q1–7, with numeric checks on Q1–3 and self-review on Q4–7. Further verification is required. No project cards or executable C labs yet.
+- Search, topic filters, bookmarks, themes, direct links and local drafts. Replay restores answer values. Focus, scroll, experiment snapshots and export remain open.
+
+## Verification and constraints
+
+Node 22.21.0, npm 10.9.4, Python 3.12.3 on Linux x64. Used npm with cached dependencies because pnpm was unavailable. The sandbox blocked registry access, local socket binding, Chrome startup and the esbuild install script's subprocess check. Installed offline with lifecycle scripts disabled. The lockfile was generated from cached packages and needs cross-platform validation. Browser screenshots, accessibility review and live server checks are pending.
+
+The production build, six model tests, 30 reference comparisons, jsdom interaction checks and coverage generation passed locally. Use the README commands to repeat. Before release, complete the audit, remaining homework and projects, runtime isolation and testing, browser and mobile verification, licensing review and clean builds. No site has been published.

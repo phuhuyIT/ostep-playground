@@ -1,1 +1,15 @@
-{"index":"https://pages.cs.wisc.edu/~remzi/OSTEP/","baseline":"v1.10, supplied inventory","pdfSha256":{},"repositories":{"ostep-homework":null,"ostep-code":null,"ostep-projects":null}}
+{
+  "index": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+  "baseline": "v1.10, supplied inventory",
+  "pdfSha256": {},
+  "repositories": {
+    "ostep-homework": null,
+    "ostep-code": null,
+    "ostep-projects": null
+  },
+  "scheduler": {
+    "source": "https://raw.githubusercontent.com/remzi-arpacidusseau/ostep-homework/master/cpu-sched/scheduler.py",
+    "extractedTextSha256": "0ccfbc68f94ccaf670de7dbedb2f8cf9adb8d69ef6174ab3d1cafdcfb6b45799",
+    "revision": null
+  }
+}

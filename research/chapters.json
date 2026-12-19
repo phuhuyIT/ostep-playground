@@ -85,10 +85,14 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/cpu-sched",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "See research/chapters/ch07.md",
     "id": "ch07",
-    "status": "unread"
+    "status": "partial \u00b7 homework page reviewed",
+    "pagesInspected": [
+      13
+    ],
+    "version": "1.10"
   },
   {
     "topic": "MLFQ",

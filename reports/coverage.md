@@ -1,6 +1,6 @@
 # Coverage
 
-65 source entries · 20 project and support entries · 0 outcomes inventoried
+65 source entries · 20 project and support entries · 20 outcomes inventoried
 
 Counts are provisional until source review and independent testing finish. See [status](../STATUS.md).
 
@@ -12,7 +12,7 @@ Counts are provisional until source review and independent testing finish. See [
 | [ch04 Processes](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) | unread | unknown | 0 |
 | [ch05 Process API](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf) | unread | unknown | 0 |
 | [ch06 Limited direct execution](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) | unread | unknown | 0 |
-| [ch07 Scheduling](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) | unread | unknown | 0 |
+| [ch07 Scheduling](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) | partial · homework page reviewed | 20 | 0 |
 | [ch08 MLFQ](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf) | unread | unknown | 0 |
 | [ch09 Lottery scheduling](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-lottery.pdf) | unread | unknown | 0 |
 | [ch10 Multiprocessors](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-multi.pdf) | unread | unknown | 0 |
