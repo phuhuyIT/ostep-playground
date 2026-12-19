@@ -23,10 +23,13 @@ import { questions } from "./model";
 import { Simulation, Homework } from "./labs";
 import "./style.css";
 import { AddressHomework, memoryReplay } from "./memory";
+import { PageHomework } from "./page-work";
+import { pagingTasks } from "./paging";
 import { relocation } from "./relocation";
 const sets: Record<number, { page: number; tasks: { prompt: string }[] }> = {
   7: { page: 13, tasks: questions },
   15: { page: 15, tasks: relocation },
+  18: { page: 14, tasks: pagingTasks },
 };
 
 const icons = [Cpu, MemoryStick, Blocks, Layers, GitFork, FolderOpen];
@@ -88,9 +91,11 @@ function App() {
         c.join(" ") +
         (c[0] === 7
           ? " rr scheduler homework"
-          : c[0] === 15
-            ? " base bounds relocation homework"
-            : "")
+          : c[0] === 18
+            ? " page tables linear homework"
+            : c[0] === 15
+              ? " base bounds relocation homework"
+              : "")
       )
         .toLowerCase()
         .includes(search.toLowerCase().trim()),
@@ -171,7 +176,12 @@ function App() {
               </a>
               <a
                 href={
-                  book + item[4] + ".pdf" + (hw ? "#page=" + set?.page : "")
+                  book +
+                  item[4] +
+                  ".pdf" +
+                  (hw
+                    ? "#page=" + (item[0] === 18 && q === 5 ? 15 : set?.page)
+                    : "")
                 }
                 className="row"
               >
@@ -196,7 +206,9 @@ function App() {
               </div>
             )}
             {hw ? (
-              item[0] === 15 ? (
+              item[0] === 18 ? (
+                <PageHomework key={q} n={q} store={useSaved} />
+              ) : item[0] === 15 ? (
                 <AddressHomework key={q} n={q} store={useSaved} />
               ) : (
                 <Homework key={q} n={q} store={useSaved} />
@@ -227,7 +239,8 @@ function App() {
                   <p>
                     Paraphrased from{" "}
                     <a href={book + pdf + ".pdf#page=" + sets[num].page}>
-                      the simulation questions on page {sets[num].page} ↗
+                      the simulation questions on{" "}
+                      {num === 18 ? "pages 14–15" : "page " + sets[num].page} ↗
                     </a>
                   </p>
                   {sets[num].tasks.map(({ prompt }, i) => (

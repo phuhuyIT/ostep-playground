@@ -69,3 +69,29 @@ test("minimum limit and maximum base use exclusive endpoints", () => {
   assert.deepEqual(solutions(2, trace), [930]);
   assert.deepEqual(solutions(3, trace), [16284]);
 });
+
+import { lookup, sizeCheck } from "../src/paging.ts";
+test("linear paging preserves offsets, including frame zero", () => {
+  assert.deepEqual(lookup(8, [null, 0], 15), {
+    vpn: 1,
+    offset: 7,
+    frame: 0,
+    physical: 7,
+  });
+  assert.equal(lookup(8, [null, 0], 7).physical, null);
+  assert.equal(lookup(8, [null, 0], 16).physical, null);
+});
+test("size checks apply simulator rules without allocating a page table", () => {
+  assert.equal(sizeCheck(16384, 32768, 1024), null);
+  assert.equal(sizeCheck(1024, 3072, 1024), null);
+  for (const args of [
+    [0, 1, 1],
+    [32, 32, 8],
+    [32, 16, 8],
+    [32, 65, 8],
+    [32, 64, 0],
+    [48, 64, 8],
+    [32, 2 ** 30, 8],
+  ])
+    assert.ok(sizeCheck(...args));
+});

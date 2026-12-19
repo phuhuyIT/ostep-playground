@@ -16,5 +16,10 @@
     "source": "https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/vm-mechanism/relocation.py",
     "reconstructedTextSha256": "a791a416d3f5ec57cd5c1375c52cabb230c5d60376673da5f506ba221def875a",
     "revision": null
+  },
+  "vm-paging": {
+    "source": "https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/vm-paging/paging-linear-translate.py",
+    "reconstructedTextSha256": "612588f095c3d22f785201d42956c56f83b4d2f34c67bfeb3b078bf84dfd5f9f",
+    "revision": null
   }
 }

@@ -1,11 +1,5 @@
 import React, { useState } from "react";
-import {
-  relocation,
-  solutions,
-  gradeAddress,
-  fraction,
-  type Trace,
-} from "./relocation";
+import { relocation, solutions, gradeAddress, fraction } from "./relocation";
 import { runs, samples } from "./traces.json";
 type Draft = Record<string, string>;
 export function AddressHomework({
@@ -216,7 +210,7 @@ function Sweep({
         {samples.map(([t]) => (
           <button
             key={t.seed}
-            aria-pressed={selected.includes(samples[t.seed - 1])}
+            aria-pressed={draft["seed" + t.seed] === "yes"}
             onClick={() =>
               update(
                 "seed" + t.seed,

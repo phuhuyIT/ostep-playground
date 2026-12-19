@@ -62,7 +62,7 @@ console.log(
   "Preview passed search, bookmarking, homework feedback, replay, draft restoration, stepping and final unlink.",
 );
 await go("/homework");
-assert.equal(w.document.querySelectorAll(".entry").length, 12);
+assert.equal(w.document.querySelectorAll(".entry").length, 17);
 await go("/chapters/15/homework/1");
 assert.match(el(".spread a[href^=https]").href, /vm-mechanism.pdf#page=15/);
 await enter("td input", "fault");
@@ -118,5 +118,33 @@ assert.equal(
 );
 console.log(
   "Chapter 15 homework, replay, registers, larger workloads and saved graph passed.",
+);
+await go("/chapters/18/homework/1");
+for (const [i, v] of ["4096", "8192", "16384"].entries())
+  await enter('[aria-label="Answer ' + (i + 1) + '"]', v);
+el("section .primary").click();
+await wait(25);
+assert.match(el("[role=status]").textContent, /correct/);
+await go("/chapters/18/homework/2");
+assert.equal(el("td input").value, "");
+await go("/chapters/18/homework/3");
+el("tbody button").click();
+await wait(20);
+assert.match(el(".steps").textContent, /invalid/);
+await go("/chapters/18/homework/4");
+assert.equal(el(".steps"), null);
+el("tbody button").click();
+await wait(20);
+assert.match(el(".steps").textContent, /782/);
+await go("/chapters/18/homework/5");
+assert.match(el(".spread a[href^=https]").href, /#page=15/);
+assert.match(el("[role=status]").textContent, /requires more/);
+await enter("section input", "16384");
+assert.match(el("[role=status]").textContent, /16 entries/);
+el("section button").click();
+await wait(20);
+assert.match(el(".log").textContent, /Accepted/);
+console.log(
+  "Chapter 18 table sizing, page walks, invalid configurations and evidence log passed.",
 );
 w.close();

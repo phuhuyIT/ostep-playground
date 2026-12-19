@@ -736,3 +736,36 @@ summary {
 .memory-row {
   margin: 10px 4px 16px;
 }
+.frame-list > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+  gap: 5px;
+  max-height: 205px;
+  overflow: auto;
+  margin-bottom: 16px;
+}
+.frame-list span,
+.log {
+  font: 14px/1.5 monospace;
+  background: var(--tint);
+  padding: 8px;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.frame-list .selected {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  font-weight: 700;
+}
+.panel th button {
+  margin: 0;
+  font-size: inherit;
+  padding: 4px;
+  color: var(--accent);
+  border: none;
+  overflow-wrap: anywhere;
+}
+.panel td {
+  overflow-wrap: anywhere;
+}

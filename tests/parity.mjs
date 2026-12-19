@@ -31,3 +31,19 @@ assert.deepEqual(
 console.log(
   "11 address traces and 45 valid-address counts matched the relocation tool.",
 );
+
+import { lookup } from "../src/paging.ts";
+const paging = JSON.parse(readFileSync("src/paging.json", "utf8"));
+const physical = JSON.parse(readFileSync("tests/paging.json", "utf8"));
+assert.equal(paging.sizes.length, 5);
+for (const s of paging.sizes) assert.equal(s.virtual / s.page, s.entries);
+assert.equal(paging.cases.length, 8);
+assert.deepEqual(
+  paging.cases.map((t) =>
+    t.addresses.map((v) => lookup(t.page, t.frames, v).physical),
+  ),
+  physical,
+);
+console.log(
+  "Five page-table sizes and 40 translations matched the linear paging tool.",
+);

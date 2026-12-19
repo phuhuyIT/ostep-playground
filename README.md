@@ -11,6 +11,16 @@ npm run dev
 
 Open the address printed by Vite. Try Chapter 7, enter a partial answer in Homework, replay the workload, then return to the question. The simulator is temporary. Drafts, bookmarks and the selected theme use browser storage. Storage on file URLs varies by browser. Use a stable local origin for persistent work.
 
+## Homework
+
+The Homework tab contains 17 questions across three chapters. Enter a partial answer and return later from the same browser.
+
+- Chapter 7 covers scheduling. Compare response and turnaround for three policies.
+- Chapter 15 covers relocation. Replay individual addresses and plot the fraction that passes the bounds check.
+- Chapter 18 covers paging. Size linear tables, translate addresses and record configuration checks.
+
+The [relocation](research/chapters/ch15.md) and [paging](research/chapters/ch18.md) records explain the reference scenarios and fixture generation.
+
 ## Checks
 
 ```sh

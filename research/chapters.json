@@ -236,10 +236,15 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-paging",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "See research/chapters/ch18.md",
     "id": "ch18",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      14,
+      15
+    ],
+    "version": "1.10"
   },
   {
     "topic": "TLBs",
