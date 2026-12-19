@@ -1,11 +1,12 @@
 # Partial implementation
 
-Stage 0 remains open. The numbered chapter topics were cross-checked against the online book index. A complete reading pass, PDF checksums, upstream revision pins, appendix review and project classification are pending. Resume the systematic source review at ch01. Recheck the seven partial chapter records against pinned sources. See [coverage](reports/coverage.md).
+Stage 0 remains open. The numbered chapter topics were cross-checked against the online book index. A complete reading pass, PDF checksums, upstream revision pins, appendix review and project classification are pending. Resume the systematic source review at ch01. Recheck question records against pinned sources and audit subparts individually. See [coverage](reports/coverage.md).
 
 ## Working preview
 
 - All 57 numbered chapters have original interactive experiments. These teaching models include simplifying assumptions. They do not establish assignment coverage.
-- Homework includes 37 activities across chapters 4, 5, 6, 7, 9, 15 and 18. The Chapter 5 coding section, other chapter assignments and all companion project workspaces remain open. Numeric checks and self-review are distinct.
+- Homework includes 281 activities across 37 chapters. The 244 new workbooks cover numbered assignments found in the remaining homework sections. Chapter 2 introduces the tools. Chapter 31 item 7 recommends further reading. Neither adds an assignment. The two sections in each of Chapters 5 and 45 have separate drafts.
+- Workbooks support local evidence, review criteria and selected automatic checks. Most require self-review. Upstream commands, native exercises, trace downloads and the new seed examples still need independent verification. Companion project workspaces remain open.
 - The optional local build includes 15 original C challenges. Unix and xv6 execution require separate environments. The Chapter 6 Linux kit runs outside the browser and imports local JSON.
 - Search, topic filters, bookmarks, themes, direct links and local homework drafts are available. Pinned settings in the experiment viewer last for that visit. Full replay focus restoration, scroll position and progress export are pending.
 

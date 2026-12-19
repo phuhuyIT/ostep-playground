@@ -1,0 +1,90 @@
+.workbook fieldset {
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.workbook .spread {
+  flex-wrap: wrap;
+}
+.workbook select {
+  width: auto;
+}
+.workgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+.workgrid > div,
+.homework-group {
+  background: var(--panel);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.workgrid h3 {
+  margin-top: 0;
+}
+.workbook summary,
+.homework-group summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+.workbook details,
+.workbook label,
+.workbook input,
+.workbook textarea {
+  display: block;
+  margin: 10px 0;
+}
+.workbook pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.workbook textarea {
+  font: 14px/1.55 monospace;
+  resize: vertical;
+}
+.workbook input {
+  max-width: 100%;
+}
+.workbook input:not([type="file"]) {
+  width: 100%;
+}
+.plot {
+  max-height: 340px;
+  overflow: auto;
+}
+.sample {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.sample > div {
+  background: var(--tint);
+}
+.sample > div > div {
+  height: 12px;
+  background: var(--accent);
+}
+.homework-group {
+  margin: 12px 0;
+}
+.homework-group .entry b {
+  min-width: 9em;
+}
+@media (max-width: 760px) {
+  .workgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .homework-group .entry {
+    flex-wrap: wrap;
+  }
+  .workbook .spread {
+    gap: 12px;
+  }
+}

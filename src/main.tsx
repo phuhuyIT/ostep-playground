@@ -60,7 +60,11 @@ import { measurement } from "./measure";
 import { ProcessLab } from "./process-lab";
 import { processes } from "./process";
 import { relocation } from "./relocation";
-const sets: Record<number, { page: number; tasks: { prompt: string }[] }> = {
+import { Workbook } from "./homework/Workbook";
+import { parseTasks, type Task } from "./homework/tasks";
+import assignments from "./homework/assignments.txt?raw";
+type Listing = { prompt: string; task?: Task };
+const sets: Record<number, { page: number; tasks: Listing[] }> = {
   4: { page: 12, tasks: processes },
   5: { page: 13, tasks: forkTasks },
   6: { page: 16, tasks: measurement },
@@ -70,6 +74,137 @@ const sets: Record<number, { page: number; tasks: { prompt: string }[] }> = {
   18: { page: 14, tasks: pagingTasks },
 };
 
+for (const [key, added] of Object.entries(parseTasks(assignments))) {
+  const set = (sets[Number(key)] ??= { page: added[0].page, tasks: [] });
+  set.tasks = [
+    ...set.tasks,
+    ...added.map((task) => ({ task, prompt: task.prompt })),
+  ];
+}
+function label(num: number, i: number) {
+  const task = sets[num].tasks[i].task;
+  return num === 6
+    ? "Measurement"
+    : (task?.section ?? "Simulation") + " Q" + (task?.number ?? i + 1);
+}
+function workStatus(num: number, i: number, task?: Task) {
+  const prefixes: Record<number, string> = {
+    4: "process.",
+    5: "fork.",
+    7: "question.",
+    9: "lottery.",
+    15: "ch15.question.",
+    18: "ch18.question.",
+  };
+  const key = task
+    ? "work." + task.id
+    : num === 6
+      ? "measure.linux.v1"
+      : prefixes[num] + (i + 1);
+  try {
+    const read = (k: string) =>
+      sessionDrafts.get(k) ??
+      JSON.parse(localStorage.getItem("os.v1." + k) ?? "null");
+    const saved = read(key);
+    return saved?.done
+      ? "Self-reviewed"
+      : saved || (task && read("trace." + task.id))
+        ? "Draft"
+        : "";
+  } catch {
+    return "";
+  }
+}
+function AssignmentIndex() {
+  const [filter, change] = useSaved("homework.search", "");
+  const [kind, choose] = useSaved("homework.kind", "All");
+
+  const term = filter.trim().toLowerCase();
+  const matches = catalog.flatMap(([num, title, , , pdf]) => {
+    if (!sets[num]) return [];
+    const rows = sets[num].tasks.flatMap(({ prompt, task }, i) => {
+      const name = label(num, i);
+      const status = workStatus(num, i, task);
+      if (
+        kind === "My work" ? !status : kind !== "All" && !name.startsWith(kind)
+      )
+        return [];
+      const match = /^(?:ch(?:apter)?\s*)?(\d+)$/.exec(term);
+      if (
+        match
+          ? Number(match[1]) !== num
+          : !["chapter " + num, title, name, prompt, task?.tool, task?.command]
+              .join(" ")
+              .toLowerCase()
+              .includes(term)
+      )
+        return [];
+      return [
+        <a
+          key={i}
+          className="entry row"
+          href={"#/chapters/" + num + "/homework/" + (i + 1)}
+        >
+          <b>
+            {name}
+            {status && <small> · {status}</small>}
+          </b>
+          {prompt}
+          <ArrowRight />
+        </a>,
+      ];
+    });
+    return rows.length ? [{ num, title, rows, pdf }] : [];
+  });
+  return (
+    <>
+      <h1>Homework</h1>
+      <p>
+        Questions are paraphrased from OSTEP. Open the chapter PDF for full
+        instructions.
+      </p>
+      <div className="row choices">
+        {["All", "Simulation", "Code", "Measurement", "My work"].map((k) => (
+          <button key={k} aria-pressed={kind === k} onClick={() => choose(k)}>
+            {k}
+          </button>
+        ))}
+      </div>
+      <label>
+        Search by chapter, topic or tool
+        <input
+          type="search"
+          value={filter}
+          onChange={(e) => change(e.target.value)}
+          placeholder="Try 16, RAID or mlfq.py"
+        />
+      </label>
+      <p role="status">
+        {matches.reduce((n, m) => n + m.rows.length, 0)} activities across{" "}
+        {matches.length} chapters
+      </p>
+      {matches.map(({ num, title, rows, pdf }) => (
+        <details
+          className="homework-group"
+          key={num}
+          open={!!term || kind !== "All"}
+        >
+          <summary>
+            Chapter {num} · {title} ({rows.length})
+          </summary>
+          <a
+            href={book + pdf + ".pdf#page=" + sets[num].page}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Original homework ↗
+          </a>
+          {rows}
+        </details>
+      ))}
+    </>
+  );
+}
 const icons = [
   HardDrive,
   Blocks,
@@ -215,8 +350,17 @@ function App() {
     hasCompiler && section === "projects"
       ? challenges.find((c) => c.id === id)
       : undefined;
-  const q = Number(question);
   const set = item && sets[item[0]];
+  const q =
+    mode === "homework" && run && set
+      ? set.tasks.findIndex(
+          ({ task }, i) =>
+            (
+              task?.section ?? (item?.[0] === 6 ? "Measurement" : "Simulation")
+            ).toLowerCase() === question &&
+            (task?.number ?? i + 1) === Number(run),
+        ) + 1
+      : Number(question);
   const valid = !!set && Number.isInteger(q) && q > 0 && q <= set.tasks.length;
   const replay =
     mode === "replay" && item?.[0] === 15
@@ -227,6 +371,7 @@ function App() {
       ? challenges.find((c) => c.id === "schedule")?.cases[q]
       : undefined;
   const hw = valid && mode === "homework";
+  const added = hw ? set.tasks[q - 1].task : undefined;
   const term = search.trim().toLowerCase();
   const chapterNumber = /^(?:ch(?:apter)?\s*)?(\d+)$/.exec(term);
   const shown = catalog.filter((c) => {
@@ -333,11 +478,12 @@ function App() {
                   ".pdf" +
                   (hw
                     ? "#page=" +
-                      (item[0] === 4 && q === 8
-                        ? 13
-                        : item[0] === 18 && q === 5
-                          ? 15
-                          : set?.page)
+                      (added?.page ??
+                        (item[0] === 4 && q === 8
+                          ? 13
+                          : item[0] === 18 && q === 5
+                            ? 15
+                            : set?.page))
                     : "")
                 }
                 className="row"
@@ -364,6 +510,9 @@ function App() {
                     Homework
                   </a>
                 )}
+                {item[0] === 5 && !added && (
+                  <a href="#/chapters/5/homework/7">Code homework</a>
+                )}
                 {hasCompiler &&
                   challenges
                     .filter((c) => c.chapter === item[0])
@@ -374,7 +523,15 @@ function App() {
                     ))}
               </div>
             )}
-            {hw && item[0] === 9 ? (
+            {added && set ? (
+              <Workbook
+                key={added.id}
+                store={useSaved}
+                task={added}
+                index={q}
+                labels={set.tasks.map((_, i) => label(added.chapter, i))}
+              />
+            ) : hw && item[0] === 9 ? (
               <LotteryLab key={q} q={q} store={useSaved} />
             ) : hw && item[0] === 6 ? (
               <Measurement store={useSaved} />
@@ -419,43 +576,7 @@ function App() {
             )}
           </>
         ) : section === "homework" ? (
-          <>
-            <h1>Homework</h1>
-            {catalog
-              .filter(([num]) => sets[num])
-              .map(([num, title, , , pdf]) => (
-                <section className="homework-group" key={num}>
-                  <h2>
-                    Chapter {num} · {title}
-                  </h2>
-                  <p>
-                    Paraphrased from{" "}
-                    <a href={book + pdf + ".pdf#page=" + sets[num].page}>
-                      {num === 6
-                        ? "the measurement exercise on "
-                        : "the simulation questions on "}
-                      {num === 4
-                        ? "pages 12–13"
-                        : num === 18
-                          ? "pages 14–15"
-                          : "page " + sets[num].page}{" "}
-                      ↗
-                    </a>
-                  </p>
-                  {sets[num].tasks.map(({ prompt }, i) => (
-                    <a
-                      key={i}
-                      className="entry row"
-                      href={"#/chapters/" + num + "/homework/" + (i + 1)}
-                    >
-                      <b>{num === 6 ? "Lab" : "Q" + (i + 1)}</b>
-                      {prompt}
-                      <ArrowRight />
-                    </a>
-                  ))}
-                </section>
-              ))}{" "}
-          </>
+          <AssignmentIndex />
         ) : (
           <>
             <section className="hero">

@@ -117,10 +117,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/cpu-sched-mlfq",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch08",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      12
+    ]
   },
   {
     "topic": "Lottery scheduling",
@@ -147,10 +150,14 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/cpu-sched-multi",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch10",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      12,
+      13
+    ]
   },
   {
     "topic": "CPU wrap-up",
@@ -186,10 +193,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch13",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      9
+    ]
   },
   {
     "topic": "Memory API",
@@ -199,10 +209,14 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch14",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      11,
+      12
+    ]
   },
   {
     "topic": "Relocation",
@@ -229,10 +243,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-segmentation",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch16",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      12
+    ]
   },
   {
     "topic": "Free space",
@@ -242,10 +259,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-freespace",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch17",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      18
+    ]
   },
   {
     "topic": "Paging",
@@ -273,10 +293,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch19",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      16
+    ]
   },
   {
     "topic": "Page table size",
@@ -286,10 +309,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-smalltables",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch20",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      15
+    ]
   },
   {
     "topic": "Swapping",
@@ -299,10 +325,14 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-beyondphys",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch21",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      10,
+      11
+    ]
   },
   {
     "topic": "Replacement",
@@ -312,10 +342,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-beyondphys-policy",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch22",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      18
+    ]
   },
   {
     "topic": "Complete VM systems",
@@ -364,10 +397,14 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/threads-intro",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch26",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      15,
+      16
+    ]
   },
   {
     "topic": "Thread API",
@@ -377,10 +414,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/threads-api",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch27",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      12
+    ]
   },
   {
     "topic": "Locks",
@@ -390,10 +430,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/threads-locks",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch28",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      22
+    ]
   },
   {
     "topic": "Concurrent data structures",
@@ -403,10 +446,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch29",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      16
+    ]
   },
   {
     "topic": "Condition variables",
@@ -416,10 +462,14 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/threads-cv",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch30",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      18,
+      19
+    ]
   },
   {
     "topic": "Semaphores",
@@ -429,10 +479,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/threads-sema",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch31",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      20
+    ]
   },
   {
     "topic": "Concurrency bugs",
@@ -442,10 +495,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/threads-bugs",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch32",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      16
+    ]
   },
   {
     "topic": "Event loops",
@@ -455,10 +511,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch33",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      12
+    ]
   },
   {
     "topic": "Threads wrap-up",
@@ -507,10 +566,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/file-disks",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch37",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      16
+    ]
   },
   {
     "topic": "RAID",
@@ -520,10 +582,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/file-raid",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch38",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      18
+    ]
   },
   {
     "topic": "File API",
@@ -533,10 +598,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch39",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      29
+    ]
   },
   {
     "topic": "File-system layout",
@@ -546,10 +614,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/file-implementation",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch40",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      18
+    ]
   },
   {
     "topic": "FFS",
@@ -559,10 +630,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/file-ffs",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch41",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      14
+    ]
   },
   {
     "topic": "Recovery",
@@ -572,10 +646,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/file-journaling",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch42",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      21
+    ]
   },
   {
     "topic": "Log-structured storage",
@@ -585,10 +662,14 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/file-lfs",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch43",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      15,
+      16
+    ]
   },
   {
     "topic": "SSDs",
@@ -598,10 +679,14 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/file-ssd",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch44",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      23,
+      24
+    ]
   },
   {
     "topic": "Data integrity",
@@ -611,10 +696,14 @@
     "heading_2_hint": "Code",
     "page_link_2": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-integrity.pdf#page=14",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/file-integrity",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch45",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      13,
+      14
+    ]
   },
   {
     "topic": "Persistence wrap-up",
@@ -650,10 +739,14 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch48",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      16,
+      17
+    ]
   },
   {
     "topic": "NFS",
@@ -663,10 +756,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/dist-nfs",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch49",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      18
+    ]
   },
   {
     "topic": "AFS",
@@ -676,10 +772,13 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/dist-afs",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "Question-level inventory in src/homework/assignments.txt. Subpart audit pending.",
     "id": "ch50",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      14
+    ]
   },
   {
     "topic": "Distribution wrap-up",

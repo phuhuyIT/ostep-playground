@@ -62,7 +62,7 @@ console.log(
   "Preview passed search, bookmarking, homework feedback, replay, draft restoration, stepping and final unlink.",
 );
 await go("/homework");
-assert.equal(w.document.querySelectorAll(".entry").length, 37);
+assert.equal(w.document.querySelectorAll(".entry").length, 281);
 await go("/chapters/15/homework/1");
 assert.match(el(".spread a[href^=https]").href, /vm-mechanism.pdf#page=15/);
 await enter("td input", "fault");
@@ -240,6 +240,53 @@ assert.match(el("article h2").textContent, /feedback/);
 await enter("input", "mlfq");
 assert.equal(w.document.querySelectorAll("article").length, 1);
 console.log(
-  "All 37 homework routes, lottery plot, RAID layout and chapter search passed.",
+  "Original 37 homework routes, lottery plot, RAID layout and chapter search passed.",
+);
+await go("/homework");
+const routes = Array.from(w.document.querySelectorAll(".entry"), (a) =>
+  a.hash.slice(1),
+);
+assert.equal(new Set(routes).size, 281);
+await enter("input[type=search]", "45");
+assert.equal(w.document.querySelectorAll(".entry").length, 13);
+const ids = new Set();
+for (const route of routes) {
+  const [, , chapter, , q] = route.split("/");
+  if ([4, 6, 7, 9, 15, 18].includes(+chapter) || (+chapter === 5 && +q <= 6))
+    continue;
+  await go(route);
+  const workbook = el(".workbook");
+  assert.ok(workbook, route);
+  ids.add(workbook.dataset.question);
+  assert.ok(el("main .spread a[href^=https]").href.includes("#page="));
+  assert.equal(el("select[aria-label=Question]").value, q);
+}
+assert.equal(ids.size, 244);
+const writeAnswer = async (value) => {
+  const field = el(".workgrid textarea");
+  Object.getOwnPropertyDescriptor(
+    w.HTMLTextAreaElement.prototype,
+    "value",
+  ).set.call(field, value);
+  field.dispatchEvent(new w.Event("input", { bubbles: true }));
+  await wait(20);
+};
+await go("/chapters/45/homework/1");
+await writeAnswer("prediction");
+await go("/chapters/45/homework/code/1");
+assert.equal(el(".workbook").dataset.question, "ch45.cod.q01");
+assert.equal(el(".workgrid textarea").value, "");
+await writeAnswer("int main(void) {}");
+await go("/chapters/45/homework/1");
+assert.equal(el(".workgrid textarea").value, "prediction");
+await go("/chapters/16/homework/2");
+await writeAnswer("19 108 20 107");
+Array.from(w.document.querySelectorAll("button"))
+  .find((b) => b.textContent === "Check numbers")
+  .click();
+await wait(20);
+assert.match(el(".workbook").textContent, /Matches the numeric key/);
+console.log(
+  "All 244 added routes, search, independent drafts and numeric feedback passed.",
 );
 w.close();
