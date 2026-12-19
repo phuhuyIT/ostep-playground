@@ -9,6 +9,7 @@ import {
   questions,
   type Policy,
 } from "./model";
+import { MemoryMap, type memoryReplay } from "./memory";
 type Draft = Record<string, string>;
 export function Homework({
   n,
@@ -35,14 +36,12 @@ export function Homework({
       grade(false);
     },
   });
-  const rows = policies
-    .slice(0, n === 3 ? 3 : 2)
-    .flatMap((policy) =>
-      schedule(question.jobs, policy).metrics.map((values, i) => ({
-        label: policy + " · J" + i,
-        values,
-      })),
-    );
+  const rows = policies.slice(0, n === 3 ? 3 : 2).flatMap((policy) =>
+    schedule(question.jobs, policy).metrics.map((values, i) => ({
+      label: policy + " · J" + i,
+      values,
+    })),
+  );
   const errors = rows
     .flatMap(({ values, label }) =>
       values.map((x, j) => ({
@@ -148,12 +147,20 @@ export function Homework({
   );
 }
 const list = (s: string) => s.trim().split(/[ ,]+/).map(Number);
-export function Simulation({ id, q }: { id: number; q: number }) {
+export function Simulation({
+  id,
+  q,
+  replay,
+}: {
+  id: number;
+  q: number;
+  replay?: ReturnType<typeof memoryReplay>;
+}) {
   const [time, seek] = useState(0),
     [running, play] = useState(false),
     [speed, pace] = useState(2);
   const [jobs, edit] = useState(
-    q ? questions[q - 1].jobs.join(", ") : "3, 2, 1",
+    id === 7 && q ? questions[q - 1].jobs.join(", ") : "3, 2, 1",
   );
   const [quantum, setQ] = useState("1"),
     [policy, choose] = useState<Policy>(
@@ -161,9 +168,9 @@ export function Simulation({ id, q }: { id: number; q: number }) {
     );
   const [predict, guess] = useState(-1),
     [compare, toggle] = useState(false);
-  const [base, move] = useState("1000"),
-    [limit, bound] = useState("100"),
-    [address, setAddress] = useState("99");
+  const [base, move] = useState(String(replay?.base ?? 1000)),
+    [limit, bound] = useState(String(replay?.limit ?? 100)),
+    [address, setAddress] = useState(String(replay?.address ?? 99));
   const [refs, access] = useState("1, 2, 3, 1, 4, 2"),
     [slots, resize] = useState("3"),
     [lru, change] = useState(false);
@@ -357,6 +364,16 @@ export function Simulation({ id, q }: { id: number; q: number }) {
         <h2>Address lookup</h2>
         {valid ? (
           <div className="steps">
+            {!paging && (
+              <MemoryMap
+                base={+base}
+                limit={+limit}
+                address={+address}
+                stage={time}
+                physical={replay?.physical}
+                size={replay?.size}
+              />
+            )}
             <b>Virtual · {address}</b>
             {time > 0 && (
               <b>
@@ -529,7 +546,10 @@ export function Simulation({ id, q }: { id: number; q: number }) {
       <aside className="panel">
         <h2>Experiment</h2>
         {q ? (
-          <a className="primary" href={"#/chapters/7/homework/" + q}>
+          <a
+            className="primary"
+            href={replay?.back ?? "#/chapters/7/homework/" + q}
+          >
             Back to question {q}
           </a>
         ) : (

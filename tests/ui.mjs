@@ -61,4 +61,62 @@ assert.match(el(".steps").textContent, /reclaimed/);
 console.log(
   "Preview passed search, bookmarking, homework feedback, replay, draft restoration, stepping and final unlink.",
 );
+await go("/homework");
+assert.equal(w.document.querySelectorAll(".entry").length, 12);
+await go("/chapters/15/homework/1");
+assert.match(el(".spread a[href^=https]").href, /vm-mechanism.pdf#page=15/);
+await enter("td input", "fault");
+el("section .primary").click();
+await wait(20);
+assert.match(el("[role=status]").textContent, /Row 2 is blank/);
+el("[role=status] a").click();
+await wait(50);
+assert.deepEqual(
+  [...w.document.querySelectorAll("aside input")].map((x) => x.value),
+  ["261", "13884", "290"],
+);
+await enter("aside input", "290");
+for (let i = 0; i < 2; i++) {
+  el(".play button").click();
+  await wait(20);
+}
+assert.match(el(".steps").textContent, /Address fault/);
+el("aside a.primary").click();
+await wait(50);
+assert.equal(el("td input").value, "fault");
+for (const [q, expected] of [
+  [2, "930"],
+  [3, "16284"],
+]) {
+  await go("/chapters/15/homework/" + q);
+  await enter("td input", String(Number(expected) - 1));
+  el("section .primary").click();
+  await wait(20);
+  assert.match(el("[role=status]").textContent, /needs another/);
+  await enter("td input", expected);
+  el("section .primary").click();
+  await wait(20);
+  assert.match(el("[role=status]").textContent, /correct/);
+}
+await go("/chapters/15/homework/4");
+el("aside select").value = "10";
+el("aside select").dispatchEvent(new w.Event("change", { bubbles: true }));
+await wait(20);
+assert.match(el("section p").textContent, /16384 virtual bytes/);
+await go("/chapters/15/homework/5");
+for (const b of [...w.document.querySelectorAll(".seeds button")].slice(0, 2)) {
+  b.click();
+  await wait(15);
+}
+assert.equal(w.document.querySelectorAll(".plot circle").length, 9);
+assert.equal(el("tbody tr:last-child td:last-child").textContent, "100.0%");
+await go("/homework");
+await go("/chapters/15/homework/5");
+assert.equal(
+  w.document.querySelectorAll(".seeds button[aria-pressed=true]").length,
+  2,
+);
+console.log(
+  "Chapter 15 homework, replay, registers, larger workloads and saved graph passed.",
+);
 w.close();

@@ -11,5 +11,10 @@
     "source": "https://raw.githubusercontent.com/remzi-arpacidusseau/ostep-homework/master/cpu-sched/scheduler.py",
     "extractedTextSha256": "0ccfbc68f94ccaf670de7dbedb2f8cf9adb8d69ef6174ab3d1cafdcfb6b45799",
     "revision": null
+  },
+  "vm-mechanism": {
+    "source": "https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/vm-mechanism/relocation.py",
+    "reconstructedTextSha256": "a791a416d3f5ec57cd5c1375c52cabb230c5d60376673da5f506ba221def875a",
+    "revision": null
   }
 }

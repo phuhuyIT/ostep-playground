@@ -664,3 +664,75 @@ ol {
     font-size: 25px;
   }
 }
+.homework-group {
+  margin-bottom: 36px;
+}
+.registers,
+.va-list,
+.seeds {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.registers div {
+  flex: 1;
+  background: var(--tint);
+  padding: 12px 16px;
+  border-radius: 12px;
+}
+.registers strong {
+  display: block;
+  font: bold 22px monospace;
+}
+.va-list a {
+  padding: 10px 14px;
+  min-height: 44px;
+  background: var(--tint);
+  border-radius: 8px;
+}
+.plot {
+  margin: 18px auto;
+  text-align: center;
+  max-width: 560px;
+}
+.plot text {
+  font-size: 12px;
+  fill: currentColor;
+}
+.plot svg {
+  width: 100%;
+}
+summary {
+  cursor: pointer;
+  padding-block: 10px;
+  color: var(--accent);
+}
+.table-scroll {
+  overflow: auto;
+}
+.memory-bar {
+  height: 32px;
+  position: relative;
+  background: var(--line);
+  border-radius: 6px;
+  margin: 10px 0 2px;
+}
+.memory-bar span {
+  position: absolute;
+  top: 0;
+  background: var(--accent);
+  height: 100%;
+  border-radius: 4px;
+}
+.memory-bar i {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 3px;
+  background: var(--ink);
+  outline: 2px solid var(--panel);
+}
+.memory-row {
+  margin: 10px 4px 16px;
+}

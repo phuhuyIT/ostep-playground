@@ -12,3 +12,22 @@ console.log(
   cases.length,
   "scheduling cases matched every tick and both metrics.",
 );
+
+import { fraction, solutions } from "../src/relocation.ts";
+const memory = JSON.parse(readFileSync("src/traces.json", "utf8"));
+const reference = JSON.parse(readFileSync("tests/relocation.json", "utf8"));
+assert.equal(memory.runs.length, 11);
+assert.deepEqual(
+  memory.runs.map((t) => solutions(1, t)),
+  reference.answers,
+);
+assert.equal(memory.samples.length, 5);
+assert.deepEqual(
+  memory.samples.map((series) =>
+    series.map((trace) => Math.round(fraction(trace) * 100)),
+  ),
+  reference.sweeps,
+);
+console.log(
+  "11 address traces and 45 valid-address counts matched the relocation tool.",
+);

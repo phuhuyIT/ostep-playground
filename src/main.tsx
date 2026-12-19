@@ -22,6 +22,13 @@ import { catalog, book } from "./catalog";
 import { questions } from "./model";
 import { Simulation, Homework } from "./labs";
 import "./style.css";
+import { AddressHomework, memoryReplay } from "./memory";
+import { relocation } from "./relocation";
+const sets: Record<number, { page: number; tasks: { prompt: string }[] }> = {
+  7: { page: 13, tasks: questions },
+  15: { page: 15, tasks: relocation },
+};
+
 const icons = [Cpu, MemoryStick, Blocks, Layers, GitFork, FolderOpen];
 function useSaved<T>(key: string, initial: T) {
   const [value, set] = useState<T>(() => {
@@ -59,19 +66,32 @@ function App() {
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
-  const [, section, id, mode, question] = route.split("/");
+  const [, section, id, mode, question, run, row] = route.split("/");
   const item =
     section === "chapters"
       ? catalog.find((c) => c[0] === Number(id))
       : undefined;
   const q = Number(question);
-  const valid = Number.isInteger(q) && q > 0 && q <= 7 && item?.[0] === 7;
+  const set = item && sets[item[0]];
+  const valid = !!set && Number.isInteger(q) && q > 0 && q <= set.tasks.length;
+  const replay =
+    mode === "replay" && item?.[0] === 15
+      ? memoryReplay(q, Number(run), Number(row))
+      : undefined;
   const hw = valid && mode === "homework";
   const shown = catalog.filter(
     (c) =>
       (section !== "saved" || saved.includes(c[0])) &&
       (filter === "All topics" || filter === c[2]) &&
-      ("chapter " + c.join(" ") + (c[0] === 7 ? " rr scheduler homework" : ""))
+      (
+        "chapter " +
+        c.join(" ") +
+        (c[0] === 7
+          ? " rr scheduler homework"
+          : c[0] === 15
+            ? " base bounds relocation homework"
+            : "")
+      )
         .toLowerCase()
         .includes(search.toLowerCase().trim()),
   );
@@ -150,53 +170,79 @@ function App() {
                 Explore
               </a>
               <a
-                href={book + item[4] + ".pdf" + (hw ? "#page=13" : "")}
+                href={
+                  book + item[4] + ".pdf" + (hw ? "#page=" + set?.page : "")
+                }
                 className="row"
               >
                 Chapter {id} <ArrowUpRight />
               </a>
             </div>
             <h1>{item[1]}</h1>
-            {item[0] === 7 && (
+            {set && (
               <div className="tabs">
-                <a className={!hw ? "active" : ""} href="#/chapters/7/sim">
+                <a
+                  className={!hw ? "active" : ""}
+                  href={"#/chapters/" + id + "/sim"}
+                >
                   Simulator
                 </a>
                 <a
                   className={hw ? "active" : ""}
-                  href={"#/chapters/7/homework/" + (valid ? q : 1)}
+                  href={"#/chapters/" + id + "/homework/" + (valid ? q : 1)}
                 >
                   Homework
                 </a>
               </div>
             )}
             {hw ? (
-              <Homework key={q} n={q} store={useSaved} />
+              item[0] === 15 ? (
+                <AddressHomework key={q} n={q} store={useSaved} />
+              ) : (
+                <Homework key={q} n={q} store={useSaved} />
+              )
             ) : (
-              <Simulation key={route} id={item[0]} q={valid ? q : 0} />
+              <Simulation
+                key={route}
+                id={item[0]}
+                q={
+                  valid && mode === "replay" && (item[0] === 7 || replay)
+                    ? q
+                    : 0
+                }
+                replay={replay}
+              />
             )}
           </>
         ) : section === "homework" ? (
           <>
             <h1>Homework</h1>
-            <h2>Chapter 7 · CPU scheduling</h2>
-            <p>
-              Paraphrased from{" "}
-              <a href={book + "cpu-sched.pdf#page=13"}>
-                the simulation questions on page 13 ↗
-              </a>
-            </p>
-            {questions.map(({ prompt }, i) => (
-              <a
-                key={i}
-                className="entry row"
-                href={"#/chapters/7/homework/" + (i + 1)}
-              >
-                <b>Q{i + 1}</b>
-                {prompt}
-                <ArrowRight />
-              </a>
-            ))}
+            {catalog
+              .filter(([num]) => sets[num])
+              .map(([num, title, , , pdf]) => (
+                <section className="homework-group" key={num}>
+                  <h2>
+                    Chapter {num} · {title}
+                  </h2>
+                  <p>
+                    Paraphrased from{" "}
+                    <a href={book + pdf + ".pdf#page=" + sets[num].page}>
+                      the simulation questions on page {sets[num].page} ↗
+                    </a>
+                  </p>
+                  {sets[num].tasks.map(({ prompt }, i) => (
+                    <a
+                      key={i}
+                      className="entry row"
+                      href={"#/chapters/" + num + "/homework/" + (i + 1)}
+                    >
+                      <b>Q{i + 1}</b>
+                      {prompt}
+                      <ArrowRight />
+                    </a>
+                  ))}
+                </section>
+              ))}{" "}
           </>
         ) : (
           <>
@@ -279,8 +325,8 @@ function App() {
                       <a href={"#/chapters/" + num + "/sim"}>
                         <MonitorPlay /> Simulator
                       </a>
-                      {num === 7 && (
-                        <a href="#/chapters/7/homework/1">
+                      {sets[num] && (
+                        <a href={"#/chapters/" + num + "/homework/1"}>
                           <NotebookPen /> Homework
                         </a>
                       )}

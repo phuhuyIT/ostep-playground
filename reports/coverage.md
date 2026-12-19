@@ -1,6 +1,6 @@
 # Coverage
 
-65 source entries · 20 project and support entries · 20 outcomes inventoried
+65 source entries · 20 project and support entries · 28 outcomes inventoried
 
 Counts are provisional until source review and independent testing finish. See [status](../STATUS.md).
 
@@ -20,7 +20,7 @@ Counts are provisional until source review and independent testing finish. See [
 | [ch12 Memory dialogue](https://pages.cs.wisc.edu/~remzi/OSTEP/dialogue-vm.pdf) | unread | unknown | 0 |
 | [ch13 Address spaces](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf) | unread | unknown | 0 |
 | [ch14 Memory API](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-api.pdf) | unread | unknown | 0 |
-| [ch15 Relocation](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf) | unread | unknown | 0 |
+| [ch15 Relocation](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf) | partial · homework pages reviewed | 8 | 0 |
 | [ch16 Segmentation](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf) | unread | unknown | 0 |
 | [ch17 Free space](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf) | unread | unknown | 0 |
 | [ch18 Paging](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf) | unread | unknown | 0 |

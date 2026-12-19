@@ -53,3 +53,19 @@ test("response bound and conservation across job combinations", () => {
           );
         }
 });
+import { gradeAddress, solutions } from "../src/relocation.ts";
+test("address answers distinguish zero, missing values, faults and hexadecimal", () => {
+  for (const value of ["fault", "INVALID", " segmentation violation "])
+    assert.equal(gradeAddress(value, null), "correct");
+  for (const value of ["0x3741", "14145"])
+    assert.equal(gradeAddress(value, 14145), "correct");
+  assert.equal(gradeAddress("  ", 0), "empty");
+  for (const value of ["0", "invalid!", "0x", "-1"])
+    assert.equal(gradeAddress(value, null), "retry");
+  assert.equal(gradeAddress("0", 0), "correct");
+});
+test("minimum limit and maximum base use exclusive endpoints", () => {
+  const trace = { addresses: [3, 929, 516], limit: 100, physical: 16384 };
+  assert.deepEqual(solutions(2, trace), [930]);
+  assert.deepEqual(solutions(3, trace), [16284]);
+});
