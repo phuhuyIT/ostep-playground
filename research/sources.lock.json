@@ -21,5 +21,15 @@
     "source": "https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/vm-paging/paging-linear-translate.py",
     "reconstructedTextSha256": "612588f095c3d22f785201d42956c56f83b4d2f34c67bfeb3b078bf84dfd5f9f",
     "revision": null
+  },
+  "cpu-intro": {
+    "source": "https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/cpu-intro/process-run.py",
+    "reconstructedTextSha256": "d0d2d1377bcdae80d886a925481287b59421296590e49ed331eb5c6e24433548",
+    "revision": null
+  },
+  "cpu-sched-lottery": {
+    "source": "https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/cpu-sched-lottery/lottery.py",
+    "reconstructedTextSha256": "848b7fe099823fa40957cdb4b20d8e9ad6f49c558b94b6e839a696c2fed5410b",
+    "revision": null
   }
 }

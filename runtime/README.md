@@ -1,6 +1,6 @@
 # Local C labs
 
-The three challenges share one TinyCC toolchain. Their tests are original practice cases. These activities do not count toward assigned programming project coverage.
+The 15 challenges share one TinyCC toolchain. Their tests are original practice cases. These activities do not count toward assigned programming project coverage.
 
 ## Setup
 
@@ -23,7 +23,7 @@ The editor suite runs `npm run build:local`, which creates local-preview/index.h
 ## Execution model
 
 - Source and bounded test inputs go to a fresh module worker for each run. No submission endpoint or server-side execution exists. The 5-second timer is owned by the page. Stop, completion, navigation, errors and timeout terminate the worker.
-- The runtime supports freestanding function exercises only. It passes the compiler its own Wasm bytes and uses the compiler's virtual filesystem. Each test creates a new Wasm instance with fixed memory. Allowed imports are memory, table, base offsets, memory copy and fill, and the tick callback for scheduling. The runner parses the compiler's JSON payload and never evaluates the generated wrapper as JavaScript.
+- The runtime supports freestanding function exercises only. The 12 additional scalar exercises share the solve entry point. Each has a separate draft, signature with named arguments, cases and known-good test program. It passes the compiler its own Wasm bytes and uses the compiler's virtual filesystem. Each test creates a new Wasm instance with fixed memory. Allowed imports are memory, table, base offsets, memory copy and fill, and the tick callback for scheduling. The runner parses the compiler's JSON payload and never evaluates the generated wrapper as JavaScript.
 - Limits include 16 KiB of source, 1 MiB of compiled wrapper, 4 MiB of declared program memory plus two 64 KiB pages and alignment, 256 table entries, 4096 output ticks per test and 2048 diagnostic characters. These limits do not cap the compiler's internal heap or browser process. The timer can be delayed by browser throttling.
 - Grading happens in the app after the worker returns. Learners can inspect the tests. Results are for practice. Client-side checks are unsuitable for trusted certification.
 - The runtime tests use Node worker threads. The editor suite uses jsdom and a Node worker adapter with the exact embedded worker payload. These checks do not validate browser CSP enforcement, layout or mobile performance.

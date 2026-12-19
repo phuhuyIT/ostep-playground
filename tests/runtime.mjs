@@ -20,7 +20,7 @@ function testRun(lab, source, action = "") {
     node.on("message", (data) => worker.onmessage({ data }));
     const stop = startRun(
       worker,
-      { entry: lab.id, source, inputs: lab.cases.map((c) => c.args) },
+      { entry: lab.entry, source, inputs: lab.cases.map((c) => c.args) },
       (msg) => {
         if (msg.status === "running") {
           if (action === "cancel") stop();
@@ -37,6 +37,22 @@ const answers = [
   "int translate(int b,int l,int a){return a>=0&&a<l?b+a:-1;}",
   "int paging(int a,int p,int f){return f<0?-1:f*p+a%p;}",
 ];
+const scalarSolutions = {
+  ticket: "return c<0||c>=100?-1:c<a?0:c<a+b?1:2;",
+  stack: "return c<0&&c>=-b?a+c:-1;",
+  tlb: "return !c?0:a<=b?a:a*c;",
+  directory:
+    "int count=0,last=-1;for(int i=0;i<c;i++){int leaf=(a+i*b)/16;if(leaf!=last)count++;last=leaf;}return count;",
+  shards:
+    "int t[16]={0};int s=0;for(int i=0;i<c;i++){int j=i%a;if(++t[j]==b){t[j]=0;s+=b;}}return s;",
+  speedup: "return a+(b+c-1)/c;",
+  seek: "int x=a-b,y=a-c;return (x<0?-x:x)<=(y<0?-y:y)?b:c;",
+  stripe: "if(!c)return b%a;int w=a-1,s=b%w,p=w-(b/w)%a;return s+(c==5&&s>=p);",
+  sum: "return (a-b+c+256)%256;",
+  retry: "return a+1+(c?0:b);",
+  quorum: "int min=a<b?a:b,max=a>b?a:b;return c<min?min:c>max?max:c;",
+  access: "return ((c?a:b)&2)!=0;",
+};
 for (const [i, lab] of challenges.entries()) {
   const starter = await testRun(lab, lab.starter);
   assert.equal(starter.status, "ok", starter.detail);
@@ -44,7 +60,11 @@ for (const [i, lab] of challenges.entries()) {
     compare(lab.cases[0].expected, starter.outputs[0]),
     i === 0 ? 1 : 0,
   );
-  const result = await testRun(lab, answers[i]);
+  const result = await testRun(
+    lab,
+    answers[i] ??
+      "int solve(int a,int b,int c){" + scalarSolutions[lab.id] + "}",
+  );
   assert.equal(result.status, "ok", result.detail);
   assert.deepEqual(
     result.outputs,

@@ -109,6 +109,15 @@ el(".tools button:last-child").click();
 await until(
   () => el(".results").textContent.includes("Cancelled") && active === 0,
 );
+w.location.hash = "/projects";
+await until(() => el(".entry"));
+assert.equal(w.document.querySelectorAll(".entry").length, 15);
+w.location.hash = "/chapters/38/sim";
+await until(() => el('a[href="#/projects/stripe"]') && el(".tabs"));
+el('.tabs a[href="#/projects/stripe"]').click();
+await until(() => el("textarea")?.value.startsWith("int solve"));
+el(".tools button").click();
+await until(() => el(".results").textContent.includes("Retry"));
 w.close();
 console.log(
   "Local preview compiled real C through the editor, highlighted errors, graded all tests, restored the draft and stopped the worker.",

@@ -1,8 +1,10 @@
 import { schedule, translate } from "./model.ts";
 import { lookup } from "./paging.ts";
+import { scalar } from "./scalar.ts";
 export type Challenge = {
   chapter: number;
-  id: "schedule" | "translate" | "paging";
+  id: string;
+  entry: "schedule" | "translate" | "paging" | "solve";
   title: string;
   task: string;
   starter: string;
@@ -12,6 +14,7 @@ export const challenges: Challenge[] = [
   {
     chapter: 7,
     id: "schedule",
+    entry: "schedule",
     title: "Build a round-robin scheduler",
     task: "The starter runs each job to completion. Rotate through unfinished jobs in index order. Give each up to quantum seconds per visit. Call tick(i) once per second. All jobs arrive at zero.",
     starter: `extern void tick(int job);
@@ -40,6 +43,7 @@ void schedule(int left[], int count, int quantum) {
   {
     chapter: 15,
     id: "translate",
+    entry: "translate",
     title: "Check an address before translating",
     task: "Return the physical byte address for a valid offset. Return −1 for a negative address or any address outside the segment. The limit is its length in bytes.",
     starter: `int translate(int base, int limit, int address) {
@@ -63,6 +67,7 @@ void schedule(int left[], int count, int quantum) {
   {
     chapter: 18,
     id: "paging",
+    entry: "paging",
     title: "Rebuild a physical address",
     task: "Given a virtual address, page size and the frame selected by the page table, return the physical address. Preserve the byte offset. A frame of −1 signals an invalid entry and must return −1.",
     starter: `int paging(int address, int pageSize, int frame) {
@@ -85,6 +90,7 @@ void schedule(int left[], int count, int quantum) {
       };
     }),
   },
+  ...scalar,
 ];
 export function compare(expected: number[], actual: number[]) {
   const count = Math.max(expected.length, actual.length);
@@ -100,7 +106,7 @@ export type ResponseData =
     };
 export type RequestData = {
   source: string;
-  entry: Challenge["id"];
+  entry: Challenge["entry"];
   inputs: number[][];
 };
 export function startRun(

@@ -95,3 +95,87 @@ test("size checks apply simulator rules without allocating a page table", () => 
   ])
     assert.ok(sizeCheck(...args));
 });
+import { experiments } from "../src/experiments/index.ts";
+import { processTrace } from "../src/process.ts";
+test("all chapter experiments give finite deterministic traces at input boundaries", () => {
+  assert.equal(Object.keys(experiments).length, 50);
+  for (const [id, lab] of Object.entries(experiments)) {
+    const defaults = lab.fields.map((f) => f.at(-1));
+    const samples = [defaults];
+    for (const [i, field] of lab.fields.entries()) {
+      const lo = Array.isArray(field[1]) ? 0 : field[1],
+        hi = Array.isArray(field[1]) ? field[1].length - 1 : field[2];
+      for (let v = lo; v <= hi; v++)
+        samples.push(defaults.map((x, j) => (j === i ? v : x)));
+    }
+    for (const values of samples) {
+      const [rows, answer] = lab.simulate(...values);
+      assert.ok(rows.length && Number.isFinite(answer), id);
+      assert.deepEqual(lab.simulate(...values), [rows, answer], id);
+      for (const row of rows) {
+        assert.equal(row.length, lab.columns.length, id);
+        assert.ok(
+          row.every((v) =>
+            typeof v === "string" ? v.length : Number.isFinite(v),
+          ),
+          id,
+        );
+      }
+    }
+  }
+});
+test("hand-worked chapter experiments include edge cases", () => {
+  const result = (id, ...args) => experiments[id].simulate(...args)[1];
+  assert.equal(result(5, 3, 0, 0), 8);
+  assert.equal(result(8, 10, 4, 1, 0), 11);
+  assert.equal(result(10, 6, 4, 2, 1, 1), 7);
+  assert.equal(result(16, 63, 1), 511);
+  assert.equal(result(16, 62, 1), -1);
+  assert.equal(result(19, 4, 4, 3), 4);
+  assert.equal(result(20, 0, 16, 16), 17);
+  assert.equal(result(28, 0, 0), 2);
+  assert.equal(result(32, 0, 0), 2);
+  assert.equal(result(32, 1, 0), 0);
+  assert.equal(result(37, 45, 0), 33 + 76 + 52 + 32 + 63);
+  assert.equal(result(38, 4, 3, 2), 0);
+  assert.equal(result(42, 0, 1), 1);
+  assert.equal(result(42, 1, 4), 0);
+  assert.equal(result(48, 1, 1, 3), 11);
+  assert.equal(result(49, 4, 2), 2);
+  assert.equal(result(55, 1, 0, 1), 1);
+});
+test("process parser and overlap", () => {
+  assert.throws(() => processTrace("CI,foo", true, false));
+  assert.equal(processTrace("I,CCCC", true, false).total, 7);
+  assert.equal(processTrace("I,CCCC", false, false).total, 11);
+});
+import { buildTree, edges } from "../src/fork.ts";
+import { parseSamples } from "../src/measure.ts";
+test("orphan adoption and invalid fork sequences", () => {
+  const ops = ["a+b", "b+c", "c+d", "c+e", "c-"];
+  assert.equal(edges(buildTree(ops)), "a+b,a+d,a+e");
+  assert.equal(edges(buildTree(ops, true)), "a+b,b+d,b+e");
+  for (const actions of [["a-"], ["a+b", "a+b"], ["x+y"]])
+    assert.throws(() => buildTree(actions));
+});
+test("measurement parser rejects malformed samples and missing environment", () => {
+  for (const raw of [
+    "{}",
+    "[]",
+    "null",
+    "not-json",
+    JSON.stringify({
+      cpu: 1,
+      os: "a",
+      arch: "b",
+      calls: 1,
+      rounds: 2,
+      samples: [
+        [0, 1, -1, 2],
+        [1, 1, 1, 1],
+        [1, 1, 1, 1],
+      ],
+    }),
+  ])
+    assert.throws(() => parseSamples(raw));
+});

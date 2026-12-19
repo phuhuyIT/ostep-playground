@@ -1,6 +1,28 @@
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  HardDrive,
+  KeyRound,
+  Timer,
+  Shuffle,
+  Network,
+  ShieldCheck,
+  LockKeyhole,
+  Users,
+  Cable,
+  Box,
+  ArrowLeftRight,
+  Database,
+  LayoutGrid,
+  ListTree,
+  ChartNoAxesCombined,
+  Workflow,
+  Files,
+  CircleGauge,
+  FileCheck,
+  Binary,
+  MousePointerClick,
+  CodeXml,
   Bookmark,
   BookOpen,
   Moon,
@@ -27,14 +49,124 @@ import "./style.css";
 import { AddressHomework, memoryReplay } from "./memory";
 import { PageHomework } from "./page-work";
 import { pagingTasks } from "./paging";
+import { LotteryLab } from "./lottery-lab";
+import { lotteryTasks } from "./lottery";
+import { ExperimentLab } from "./experiment";
+import { experiments } from "./experiments/index";
+import { ForkLab } from "./fork-lab";
+import { forkTasks } from "./fork";
+import { Measurement } from "./measure-lab";
+import { measurement } from "./measure";
+import { ProcessLab } from "./process-lab";
+import { processes } from "./process";
 import { relocation } from "./relocation";
 const sets: Record<number, { page: number; tasks: { prompt: string }[] }> = {
+  4: { page: 12, tasks: processes },
+  5: { page: 13, tasks: forkTasks },
+  6: { page: 16, tasks: measurement },
+  9: { page: 14, tasks: lotteryTasks },
   7: { page: 13, tasks: questions },
   15: { page: 15, tasks: relocation },
   18: { page: 14, tasks: pagingTasks },
 };
 
-const icons = [Cpu, MemoryStick, Blocks, Layers, GitFork, FolderOpen];
+const icons = [
+  HardDrive,
+  Blocks,
+  Cpu,
+  Workflow,
+  GitFork,
+  Timer,
+  Cpu,
+  Layers,
+  Shuffle,
+  LayoutGrid,
+  CircleGauge,
+  Files,
+  MemoryStick,
+  Box,
+  MemoryStick,
+  Blocks,
+  Layers,
+  Blocks,
+  Timer,
+  ListTree,
+  ArrowLeftRight,
+  Layers,
+  Files,
+  CircleGauge,
+  Users,
+  GitFork,
+  Users,
+  LockKeyhole,
+  Database,
+  Workflow,
+  Users,
+  LockKeyhole,
+  MousePointerClick,
+  ChartNoAxesCombined,
+  HardDrive,
+  Cable,
+  HardDrive,
+  Database,
+  FolderOpen,
+  ListTree,
+  FolderOpen,
+  FileCheck,
+  Files,
+  Database,
+  Binary,
+  HardDrive,
+  Network,
+  ArrowLeftRight,
+  FolderOpen,
+  Files,
+  Network,
+  ShieldCheck,
+  LockKeyhole,
+  KeyRound,
+  Users,
+  KeyRound,
+  ShieldCheck,
+];
+const aliases: Record<number, string> = {
+  4: "process-run.py",
+  5: "fork.py process api wait",
+  6: "syscall measurement context switch",
+  7: "rr scheduler.py fifo sjf",
+  8: "mlfq.py",
+  9: "lottery.py stride",
+  10: "multiprocessor cpu affinity",
+  13: "address spaces",
+  14: "malloc free memory api",
+  15: "relocation.py",
+  16: "segmentation",
+  17: "free space malloc",
+  18: "paging linear page tables",
+  19: "translation lookaside buffer",
+  21: "swapping",
+  22: "replacement policy",
+  23: "complete vm systems",
+  26: "concurrency threads",
+  27: "pthread join",
+  30: "condition variables",
+  32: "concurrency bugs",
+  35: "persistence",
+  36: "io devices",
+  38: "redundant disk arrays",
+  39: "file api directory",
+  40: "file system implementation",
+  41: "ffs fast file system",
+  42: "fsck journaling",
+  43: "lfs log structured",
+  44: "ssd flash",
+  45: "data integrity checksum",
+  48: "distributed systems rpc",
+  49: "network file system",
+  50: "andrew file system",
+  55: "access control",
+  56: "cryptography",
+};
 const sessionDrafts = new Map<string, unknown>();
 function useSaved<T>(key: string, initial: T) {
   const [value, set] = useState<T>(() => {
@@ -95,24 +227,25 @@ function App() {
       ? challenges.find((c) => c.id === "schedule")?.cases[q]
       : undefined;
   const hw = valid && mode === "homework";
-  const shown = catalog.filter(
-    (c) =>
-      (section !== "saved" || saved.includes(c[0])) &&
+  const term = search.trim().toLowerCase();
+  const chapterNumber = /^(?:ch(?:apter)?\s*)?(\d+)$/.exec(term);
+  const shown = catalog.filter((c) => {
+    const num = c[0],
+      lab = hasCompiler && challenges.find((x) => x.chapter === num);
+    const parts = [
+      ...c,
+      aliases[num],
+      sets[num] ? "homework" : "",
+      lab ? "c lab " + lab.title : "",
+    ];
+    return (
+      (section !== "saved" || saved.includes(num)) &&
       (filter === "All topics" || filter === c[2]) &&
-      (
-        "chapter " +
-        c.join(" ") +
-        (c[0] === 7
-          ? " rr scheduler homework"
-          : c[0] === 18
-            ? " page tables linear homework"
-            : c[0] === 15
-              ? " base bounds relocation homework"
-              : "")
-      )
-        .toLowerCase()
-        .includes(search.toLowerCase().trim()),
-  );
+      (chapterNumber
+        ? num === Number(chapterNumber[1])
+        : parts.join(" ").toLowerCase().includes(term))
+    );
+  });
   const reset = () => {
     query("");
     select("All topics");
@@ -199,7 +332,12 @@ function App() {
                   item[4] +
                   ".pdf" +
                   (hw
-                    ? "#page=" + (item[0] === 18 && q === 5 ? 15 : set?.page)
+                    ? "#page=" +
+                      (item[0] === 4 && q === 8
+                        ? 13
+                        : item[0] === 18 && q === 5
+                          ? 15
+                          : set?.page)
                     : "")
                 }
                 className="row"
@@ -208,7 +346,9 @@ function App() {
               </a>
             </div>
             <h1>{item[1]}</h1>
-            {set && (
+            {(set ||
+              (hasCompiler &&
+                challenges.some((c) => c.chapter === item[0]))) && (
               <div className="tabs">
                 <a
                   className={!hw ? "active" : ""}
@@ -216,12 +356,14 @@ function App() {
                 >
                   Simulator
                 </a>
-                <a
-                  className={hw ? "active" : ""}
-                  href={"#/chapters/" + id + "/homework/" + (valid ? q : 1)}
-                >
-                  Homework
-                </a>
+                {set && (
+                  <a
+                    className={hw ? "active" : ""}
+                    href={"#/chapters/" + id + "/homework/" + (valid ? q : 1)}
+                  >
+                    Homework
+                  </a>
+                )}
                 {hasCompiler &&
                   challenges
                     .filter((c) => c.chapter === item[0])
@@ -232,7 +374,15 @@ function App() {
                     ))}
               </div>
             )}
-            {hw ? (
+            {hw && item[0] === 9 ? (
+              <LotteryLab key={q} q={q} store={useSaved} />
+            ) : hw && item[0] === 6 ? (
+              <Measurement store={useSaved} />
+            ) : hw && item[0] === 5 ? (
+              <ForkLab key={q} q={q} store={useSaved} />
+            ) : item[0] === 4 ? (
+              <ProcessLab key={route} q={hw ? q : 0} store={useSaved} />
+            ) : hw ? (
               item[0] === 18 ? (
                 <PageHomework key={q} n={q} store={useSaved} />
               ) : item[0] === 15 ? (
@@ -240,6 +390,12 @@ function App() {
               ) : (
                 <Homework key={q} n={q} store={useSaved} />
               )
+            ) : experiments[item[0]] ? (
+              <ExperimentLab
+                id={item[0]}
+                key={route}
+                lab={experiments[item[0]]}
+              />
             ) : (
               <Simulation
                 key={route}
@@ -275,8 +431,15 @@ function App() {
                   <p>
                     Paraphrased from{" "}
                     <a href={book + pdf + ".pdf#page=" + sets[num].page}>
-                      the simulation questions on{" "}
-                      {num === 18 ? "pages 14–15" : "page " + sets[num].page} ↗
+                      {num === 6
+                        ? "the measurement exercise on "
+                        : "the simulation questions on "}
+                      {num === 4
+                        ? "pages 12–13"
+                        : num === 18
+                          ? "pages 14–15"
+                          : "page " + sets[num].page}{" "}
+                      ↗
                     </a>
                   </p>
                   {sets[num].tasks.map(({ prompt }, i) => (
@@ -285,7 +448,7 @@ function App() {
                       className="entry row"
                       href={"#/chapters/" + num + "/homework/" + (i + 1)}
                     >
-                      <b>Q{i + 1}</b>
+                      <b>{num === 6 ? "Lab" : "Q" + (i + 1)}</b>
                       {prompt}
                       <ArrowRight />
                     </a>
@@ -322,6 +485,8 @@ function App() {
                   "Virtualization",
                   "Concurrency",
                   "Persistence",
+                  "Distribution",
+                  "Security",
                 ].map((f) => (
                   <button
                     key={f}
@@ -340,10 +505,12 @@ function App() {
               {shown.map((c) => {
                 const [num, title, , desc] = c,
                   i = catalog.indexOf(c),
-                  Icon = icons[i],
+                  Icon = icons[num - 1],
+                  code =
+                    hasCompiler && challenges.find((c) => c.chapter === num),
                   marked = saved.includes(num);
                 return (
-                  <article key={num} className={"tone" + i}>
+                  <article key={num} className={"tone" + (i % 6)}>
                     <a className="card" href={"#/chapters/" + num + "/sim"}>
                       <div className="art">
                         <div className="tile">
@@ -377,6 +544,11 @@ function App() {
                       {sets[num] && (
                         <a href={"#/chapters/" + num + "/homework/1"}>
                           <NotebookPen /> Homework
+                        </a>
+                      )}
+                      {code && (
+                        <a href={"#/projects/" + code.id}>
+                          <CodeXml /> C lab
                         </a>
                       )}
                       <ArrowRight />

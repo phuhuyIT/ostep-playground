@@ -46,10 +46,15 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/cpu-intro",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "See research/chapters/ch04.md",
     "id": "ch04",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      12,
+      13
+    ],
+    "version": "1.10"
   },
   {
     "topic": "Process API",
@@ -59,10 +64,16 @@
     "heading_2_hint": "Code",
     "page_link_2": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf#page=14",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/cpu-api",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "See research/chapters/ch05.md",
     "id": "ch05",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      13,
+      14,
+      15
+    ],
+    "version": "1.10"
   },
   {
     "topic": "Limited direct execution",
@@ -72,10 +83,14 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "See research/chapters/ch06.md",
     "id": "ch06",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      16
+    ],
+    "version": "1.10"
   },
   {
     "topic": "Scheduling",
@@ -115,10 +130,14 @@
     "heading_2_hint": "",
     "page_link_2": "",
     "candidate_homework_directory": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/cpu-sched-lottery",
-    "exercise_audit_status": "pending",
-    "notes": "",
+    "exercise_audit_status": "provisional",
+    "notes": "See research/chapters/ch09.md",
     "id": "ch09",
-    "status": "unread"
+    "status": "partial \u00b7 homework pages reviewed",
+    "pagesInspected": [
+      14
+    ],
+    "version": "1.10"
   },
   {
     "topic": "Multiprocessors",

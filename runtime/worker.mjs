@@ -1,6 +1,7 @@
 // The local packager prepends the pinned compiler factory and its Wasm bytes.
 // Never execute the JS wrapper produced by TCC. Read its Wasm payload as data.
 const signatures = {
+  solve: "int solve(int, int, int)",
   schedule: "void schedule(int *, int, int)",
   translate: "int translate(int, int, int)",
   paging: "int paging(int, int, int)",

@@ -47,3 +47,35 @@ assert.deepEqual(
 console.log(
   "Five page-table sizes and 40 translations matched the linear paging tool.",
 );
+import { processTrace, processes, seeds } from "../src/process.ts";
+const processCases = JSON.parse(readFileSync("tests/processes.json", "utf8"));
+assert.equal(processCases.length, 19);
+for (const c of processCases) {
+  const t = processTrace(
+    c.seed ? seeds[c.seed - 1] : processes[c.q - 1].program,
+    c.switch,
+    c.immediate,
+  );
+  assert.deepEqual([t.total, t.cpu, t.io], c.stats);
+  assert.deepEqual(t.rows, c.rows);
+}
+console.log("19 process runs matched every state and utilization count.");
+import { drawJobs } from "../src/lottery.ts";
+const lottery = JSON.parse(readFileSync("src/lottery.json", "utf8"));
+const lotteryFixture = JSON.parse(readFileSync("tests/lottery.json", "utf8"));
+const compareLottery = (jobs, draws, q, fixture) => {
+  const run = drawJobs(jobs, draws, q);
+  assert.deepEqual(run.finish, fixture.finish);
+  assert.equal(run.winners, fixture.winners);
+};
+lottery.small.forEach(({ jobs, draws }, i) =>
+  compareLottery(jobs, draws, 1, lotteryFixture.small[i]),
+);
+for (const fixture of lotteryFixture.checks)
+  compareLottery(
+    fixture.jobs,
+    lottery.trials[fixture.seed],
+    fixture.quantum,
+    fixture,
+  );
+console.log("12 lottery simulations matched winners and completion times.");

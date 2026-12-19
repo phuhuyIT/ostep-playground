@@ -27,13 +27,15 @@ export function Projects() {
         Playground challenges · Edit and test C functions locally in your
         browser.
       </p>
-      {challenges.map((lab) => (
-        <a key={lab.id} className="entry row" href={"#/projects/" + lab.id}>
-          <b>Chapter {lab.chapter}</b>
-          {lab.title}
-          <ArrowRight />
-        </a>
-      ))}
+      {[...challenges]
+        .sort((a, b) => a.chapter - b.chapter)
+        .map((lab) => (
+          <a key={lab.id} className="entry row" href={"#/projects/" + lab.id}>
+            <b>Chapter {lab.chapter}</b>
+            {lab.title}
+            <ArrowRight />
+          </a>
+        ))}
     </>
   );
 }
@@ -97,7 +99,7 @@ export function Editor({
       const stop = startRun(
         worker,
         {
-          entry: lab.id,
+          entry: lab.entry,
           source,
           inputs: (full ? lab.cases : [lab.cases[choice]]).map((c) => c.args),
         },

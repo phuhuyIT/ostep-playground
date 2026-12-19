@@ -877,3 +877,126 @@ summary {
     padding: 12px;
   }
 }
+.filters .row {
+  flex-wrap: wrap;
+}
+.filters small {
+  white-space: nowrap;
+}
+.reading {
+  float: right;
+  min-width: 34px;
+  color: var(--accent);
+  background: var(--tint);
+  padding: 0 6px;
+  text-align: center;
+  border-radius: 6px;
+}
+.snapshot {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.events {
+  max-height: 385px;
+  margin-top: 20px;
+}
+.events thead th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+.events tbody tr:last-child {
+  background: var(--tint);
+}
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+.readouts div {
+  background: var(--tint);
+  border-radius: 12px;
+  padding: 14px;
+}
+.readouts strong {
+  display: block;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.outcome {
+  padding: 14px;
+  border-left: 4px solid var(--accent);
+}
+.outcome p {
+  margin: 6px 0 0;
+}
+.measure meter {
+  flex: 1;
+  min-width: 40px;
+  height: 24px;
+}
+.measure b {
+  font-variant-numeric: tabular-nums;
+}
+.panel details textarea {
+  font: 14px/1.5 monospace;
+  height: 350px;
+}
+.links {
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 0;
+}
+.links a {
+  white-space: nowrap;
+}
+@media (max-width: 390px) {
+  .links > svg {
+    display: none;
+  }
+  .links {
+    column-gap: 8px;
+  }
+  .links a {
+    font-size: 12px;
+  }
+}
+.lanes,
+.mini-chart {
+  display: flex;
+  gap: 3px;
+  margin: 6px 0 18px;
+}
+.lanes {
+  flex-wrap: wrap;
+}
+.lanes span {
+  padding: 4px 6px;
+  min-width: 26px;
+  flex: 1;
+  max-width: 52px;
+}
+.mini-chart {
+  height: 94px;
+  align-items: flex-end;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--panel) 0 22px,
+    var(--line) 22px 23px
+  );
+  border-bottom: 1px solid var(--line);
+  padding: 0 8px;
+}
+.mini-chart span {
+  flex: 1;
+  background: var(--accent);
+  min-height: 2px;
+  max-width: 52px;
+  border-radius: 4px 4px 0 0;
+  opacity: 0.65;
+}
+.mini-chart span:last-child {
+  opacity: 1;
+}

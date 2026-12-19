@@ -24,7 +24,7 @@ const enter = async (s, value) => {
   await wait(10);
 };
 await wait(100);
-assert.equal(w.document.querySelectorAll("article").length, 6);
+assert.equal(w.document.querySelectorAll("article").length, 57);
 await enter("input", "39");
 assert.equal(el("h2").textContent, "Hard links");
 el(".mark").click();
@@ -62,7 +62,7 @@ console.log(
   "Preview passed search, bookmarking, homework feedback, replay, draft restoration, stepping and final unlink.",
 );
 await go("/homework");
-assert.equal(w.document.querySelectorAll(".entry").length, 17);
+assert.equal(w.document.querySelectorAll(".entry").length, 37);
 await go("/chapters/15/homework/1");
 assert.match(el(".spread a[href^=https]").href, /vm-mechanism.pdf#page=15/);
 await enter("td input", "fault");
@@ -146,5 +146,100 @@ await wait(20);
 assert.match(el(".log").textContent, /Accepted/);
 console.log(
   "Chapter 18 table sizing, page walks, invalid configurations and evidence log passed.",
+);
+await go("/chapters/4/homework/3");
+await enter("section input", "7");
+el("section .primary").click();
+await wait(15);
+assert.match(el("[role=status]").textContent, /Correct/);
+await go("/chapters/4/homework/8");
+assert.equal(el("aside input").value, "CII,CCC");
+await go("/chapters/5/homework/4");
+await enter("section input", "a+b,a+d,a+e");
+el("section .primary").click();
+await wait(20);
+assert.match(el("[role=status]").textContent, /Correct/);
+await go("/chapters/6/homework/1");
+const loadFile = async (text) => {
+  const field = el("input[type=file]");
+  Object.defineProperty(field, "files", {
+    configurable: true,
+    value: [{ size: text.length, text: async () => text }],
+  });
+  field.dispatchEvent(new w.Event("change", { bubbles: true }));
+  await wait(20);
+};
+const raw = process.env.MEASURE_FILE
+  ? readFileSync(process.env.MEASURE_FILE, "utf8")
+  : JSON.stringify({
+      os: "Linux",
+      arch: "test",
+      cpu: 0,
+      calls: 10,
+      rounds: 20,
+      samples: [
+        [1, 2, 100, 500],
+        [2, 1, 103, 610],
+        [1, 1, 101, 550],
+      ],
+    });
+await loadFile(raw);
+assert.equal(
+  w.document.querySelectorAll("meter").length,
+  JSON.parse(raw).samples.length,
+);
+await loadFile('{"bad":1}');
+assert.match(el("section [role=alert]").textContent, /Invalid/);
+assert.ok(el("meter"));
+await go("/chapters/8/sim");
+el("aside button").click();
+await wait(20);
+await enter("aside input", "8");
+el(".tools button:last-child").click();
+await wait(20);
+assert.match(el(".outcome").textContent, /Pinned result/);
+for (let n = 1; n <= 57; n++) {
+  await go("/chapters/" + n + "/sim");
+  assert.ok(el("aside.panel"), String(n));
+  assert.ok(el("main .spread a[href^=https]").href.endsWith(".pdf"));
+  if (![4, 7, 15, 18, 22, 26, 39].includes(n)) {
+    el(".tools button:last-child").click();
+    await wait(15);
+    assert.ok(el(".outcome"), String(n));
+    assert.ok(el("tbody tr"));
+  }
+}
+console.log(
+  "All 57 chapter routes, process exercises, measurement import and pinned comparisons passed.",
+);
+for (const [id, count] of [
+  [4, 8],
+  [5, 6],
+  [6, 1],
+  [7, 7],
+  [9, 5],
+  [15, 5],
+  [18, 5],
+]) {
+  for (let q = 1; q <= count; q++) {
+    await go("/chapters/" + id + "/homework/" + q);
+    assert.ok(el("section.panel"), id + " Q" + q);
+    assert.ok(el("main .spread a[href^=https]").href.includes("#page="));
+  }
+}
+await go("/chapters/9/homework/5");
+assert.equal(w.document.querySelectorAll(".plot polyline").length, 2);
+await go("/chapters/38/sim");
+el(".tools button:last-child").click();
+await wait(20);
+assert.match(el("caption").textContent, /Stripe placement/);
+await go("/");
+await enter("input", "ch08");
+assert.equal(w.document.querySelectorAll("article").length, 1);
+assert.match(el("article h2").textContent, /feedback/);
+await enter("input", "mlfq");
+assert.equal(w.document.querySelectorAll("article").length, 1);
+console.log(
+  "All 37 homework routes, lottery plot, RAID layout and chapter search passed.",
 );
 w.close();
