@@ -1,0 +1,202 @@
+[
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/concurrency-mapreduce",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "concurrency-mapreduce"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/concurrency-pzip",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "concurrency-pzip"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/concurrency-sort",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "concurrency-sort"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/concurrency-webserver",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "concurrency-webserver"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/concurrency-xv6-threads",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "concurrency-xv6-threads"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/filesystems-checker",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "filesystems-checker"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/filesystems-distributed-ufs",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "filesystems-distributed-ufs"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/filesystems-distributed",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "filesystems-distributed"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/initial-kv",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "initial-kv"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/initial-memcached",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "initial-memcached"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/initial-reverse",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "initial-reverse"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/initial-utilities",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "initial-utilities"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/initial-xv6-tracer",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "initial-xv6-tracer"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/initial-xv6",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "initial-xv6"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/processes-shell",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "processes-shell"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/scheduling-xv6-lottery",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "scheduling-xv6-lottery"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/tester",
+    "candidate_role": "support",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "tester"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/tree/master/vm-xv6-intro",
+    "candidate_role": "assignment or variant",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "vm-xv6-intro"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/blob/master/INSTALL-xv6.md",
+    "candidate_role": "support",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "INSTALL-xv6.md"
+  },
+  {
+    "source_url": "https://github.com/remzi-arpacidusseau/ostep-projects/blob/master/README.md",
+    "candidate_role": "support",
+    "review_status": "pending",
+    "related_chapters": "",
+    "runtime": "",
+    "tests": "",
+    "notes": "",
+    "id": "README.md"
+  }
+]
