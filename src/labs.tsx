@@ -151,18 +151,26 @@ export function Simulation({
   id,
   q,
   replay,
+  schedulerCase,
+  initialTick = 0,
 }: {
+  schedulerCase?: { args: number[] };
+  initialTick?: number;
   id: number;
   q: number;
   replay?: ReturnType<typeof memoryReplay>;
 }) {
-  const [time, seek] = useState(0),
+  const [time, seek] = useState(initialTick),
     [running, play] = useState(false),
     [speed, pace] = useState(2);
   const [jobs, edit] = useState(
-    id === 7 && q ? questions[q - 1].jobs.join(", ") : "3, 2, 1",
+    schedulerCase
+      ? schedulerCase.args.slice(1).join(", ")
+      : id === 7 && q
+        ? questions[q - 1].jobs.join(", ")
+        : "3, 2, 1",
   );
-  const [quantum, setQ] = useState("1"),
+  const [quantum, setQ] = useState(String(schedulerCase?.args[0] ?? 1)),
     [policy, choose] = useState<Policy>(
       [1, 2, 4, 6].includes(q) ? "SJF" : "RR",
     );
@@ -545,7 +553,11 @@ export function Simulation({
     <div className="lab">
       <aside className="panel">
         <h2>Experiment</h2>
-        {q ? (
+        {schedulerCase ? (
+          <a className="primary" href="#/projects/schedule">
+            Back to C lab
+          </a>
+        ) : q ? (
           <a
             className="primary"
             href={replay?.back ?? "#/chapters/7/homework/" + q}

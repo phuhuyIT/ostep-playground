@@ -11,6 +11,10 @@ npm run dev
 
 Open the address printed by Vite. Try Chapter 7, enter a partial answer in Homework, replay the workload, then return to the question. The simulator is temporary. Drafts, bookmarks and the selected theme use browser storage. Storage on file URLs varies by browser. Use a stable local origin for persistent work.
 
+## Optional local C labs
+
+The [local compiler setup](runtime/README.md) enables three original C challenges for scheduling, relocation and paging. Open local-preview/index.html after `npm run build:local` with staged compiler assets. The standard build stays independent of the compiler.
+
 ## Homework
 
 The Homework tab contains 17 questions across three chapters. Enter a partial answer and return later from the same browser.

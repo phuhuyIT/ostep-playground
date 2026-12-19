@@ -9,7 +9,11 @@
     "test": "node --experimental-strip-types tests/model.test.mjs",
     "coverage:book": "python3 tools/coverage.py",
     "test:ui": "npm run build && node tests/ui.mjs",
-    "test:parity": "node --experimental-strip-types tests/parity.mjs"
+    "test:parity": "node --experimental-strip-types tests/parity.mjs",
+    "compiler:setup": "node tools/compiler.mjs",
+    "build:local": "npm run build && node tools/compiler.mjs preview",
+    "test:runtimes": "node --experimental-strip-types tests/runtime.mjs",
+    "test:editor": "npm run build:local && node tests/editor.mjs"
   },
   "dependencies": {
     "lucide-react": "0.462.0",

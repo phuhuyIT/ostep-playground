@@ -18,6 +18,8 @@ import {
   FolderOpen,
   NotebookPen,
 } from "lucide-react";
+import { challenges } from "./challenges";
+import { Editor, Projects, hasCompiler } from "./code";
 import { catalog, book } from "./catalog";
 import { questions } from "./model";
 import { Simulation, Homework } from "./labs";
@@ -33,8 +35,10 @@ const sets: Record<number, { page: number; tasks: { prompt: string }[] }> = {
 };
 
 const icons = [Cpu, MemoryStick, Blocks, Layers, GitFork, FolderOpen];
+const sessionDrafts = new Map<string, unknown>();
 function useSaved<T>(key: string, initial: T) {
   const [value, set] = useState<T>(() => {
+    if (sessionDrafts.has(key)) return sessionDrafts.get(key) as T;
     try {
       return (
         JSON.parse(localStorage.getItem("os.v1." + key) ?? "null") ?? initial
@@ -47,6 +51,7 @@ function useSaved<T>(key: string, initial: T) {
     value,
     (next: T) => {
       set(next);
+      sessionDrafts.set(key, next);
       try {
         localStorage.setItem("os.v1." + key, JSON.stringify(next));
       } catch {
@@ -74,12 +79,20 @@ function App() {
     section === "chapters"
       ? catalog.find((c) => c[0] === Number(id))
       : undefined;
+  const challenge =
+    hasCompiler && section === "projects"
+      ? challenges.find((c) => c.id === id)
+      : undefined;
   const q = Number(question);
   const set = item && sets[item[0]];
   const valid = !!set && Number.isInteger(q) && q > 0 && q <= set.tasks.length;
   const replay =
     mode === "replay" && item?.[0] === 15
       ? memoryReplay(q, Number(run), Number(row))
+      : undefined;
+  const schedulerCase =
+    hasCompiler && item?.[0] === 7 && mode === "case" && Number.isInteger(q)
+      ? challenges.find((c) => c.id === "schedule")?.cases[q]
       : undefined;
   const hw = valid && mode === "homework";
   const shown = catalog.filter(
@@ -123,6 +136,7 @@ function App() {
               ["", "Explore"],
               ["simulators", "Simulators"],
               ["homework", "Homework"],
+              ...(hasCompiler ? [["projects", "C labs"]] : []),
             ].map(([path, title]) => (
               <a
                 key={path}
@@ -164,10 +178,15 @@ function App() {
       </header>
       <main className="wrap">
         <p id="notice" role="alert" hidden>
-          Browser storage unavailable. Keep a copy of your answers before
-          leaving.
+          Browser storage unavailable. Changes last only while this page is
+          open. Download your C source and copy your answers before closing or
+          reloading.
         </p>
-        {item ? (
+        {challenge ? (
+          <Editor key={challenge.id} lab={challenge} store={useSaved} />
+        ) : hasCompiler && section === "projects" ? (
+          <Projects />
+        ) : item ? (
           <>
             <div className="spread">
               <a href="#/" className="row">
@@ -203,6 +222,14 @@ function App() {
                 >
                   Homework
                 </a>
+                {hasCompiler &&
+                  challenges
+                    .filter((c) => c.chapter === item[0])
+                    .map((c) => (
+                      <a key={c.id} href={"#/projects/" + c.id}>
+                        C lab
+                      </a>
+                    ))}
               </div>
             )}
             {hw ? (
@@ -220,6 +247,15 @@ function App() {
                 q={
                   valid && mode === "replay" && (item[0] === 7 || replay)
                     ? q
+                    : 0
+                }
+                schedulerCase={schedulerCase}
+                initialTick={
+                  schedulerCase && Number.isInteger(Number(run))
+                    ? Math.min(
+                        schedulerCase.expected.length,
+                        Math.max(0, Number(run) + 1),
+                      )
                     : 0
                 }
                 replay={replay}
